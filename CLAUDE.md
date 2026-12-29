@@ -14,7 +14,7 @@ Single-page SolidJS site on a Hono Cloudflare Worker. Setup, content and launch 
 - Confirmation emails go to an address a stranger typed. Never put free text from the form in them.
 - Events by Mira decorates tables but doesn’t provide them. Never write that it brings, supplies or rents tables, or that it provides music.
 - The numbers on `RoomPlan.tsx` match the order of `roomParts` in `src/shared/content.ts`. Change them together.
-- The hall plan shows one layout: the door in the center, facing the stage, with a straight aisle. The owner chose it over a version with several entrances.
+- The hall plan shows one layout: the music table centered across from the couple’s table, matching doors on both sides of it, and an aisle that curves from the right door around the music and up the middle. The owner chose it over a version with several entrances.
 - "Dim the Lights" is the signature. Text on the hero must stay readable in both states.
 - Copy about traditions follows what families describe. Don’t add customs (such as money pinning or a bindallı) without checking with the owner.
 

@@ -65,7 +65,7 @@ test('dims the lights and brings them back', async ({ page }) => {
 
 test('the hall plan matches its list', async ({ page }) => {
   await open(page);
-  const plan = page.getByRole('img', { name: /^Plan of a hall.*music table.*straight from the entrance/ });
+  const plan = page.getByRole('img', { name: /^Plan of a hall.*music table.*doorways on both sides/ });
   await expect(plan).toBeVisible();
   const numbers = await page.locator('.room-list li').evaluateAll(items => items.map((_, index) => String(index + 1)));
   await expect(plan.locator('.plan-label')).toHaveText(numbers);
