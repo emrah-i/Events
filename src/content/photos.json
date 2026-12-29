@@ -1,0 +1,107 @@
+{
+  "stage-day-wide": {
+    "alt": "Draped white backdrop, head table and flower beds under full room lighting",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/op4qABMNs6s"
+  },
+  "stage-day-tall": {
+    "alt": "Draped white backdrop, head table and flower beds under full room lighting",
+    "width": 930,
+    "height": 1394,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/op4qABMNs6s"
+  },
+  "stage-candle-wide": {
+    "alt": "The same head table lit only by candles",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/9TJfi2BSVc0"
+  },
+  "stage-candle-tall": {
+    "alt": "The same head table lit only by candles",
+    "width": 1080,
+    "height": 1620,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/bMGG7FKSISg"
+  },
+  "sofa-stage": {
+    "alt": "White and gold sofa on a stage framed with red and white roses",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/MuDrGSUndMk"
+  },
+  "stage-hall": {
+    "alt": "Stage with cream sofas under a flower arch, seen from the guest tables",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/X2xNZje-GHo"
+  },
+  "two-chairs": {
+    "alt": "Two high-backed chairs at a head table with navy and blush flowers",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/DU_TdPXC4a4"
+  },
+  "rose-candles": {
+    "alt": "Red roses and gold candle trays glowing in the dark",
+    "width": 1600,
+    "height": 1044,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/71hHzTLvDUk"
+  },
+  "balloon-arch": {
+    "alt": "Blue, pink and gold balloon arch around a draped backdrop with fairy lights",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/wrcGYRgGzmw"
+  },
+  "balloon-ring": {
+    "alt": "Gold and white balloon ring beside large light-up numbers",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/V-yhwaT6JrY"
+  },
+  "long-table": {
+    "alt": "Head table with tall candles, dark red and white flowers and a draped backdrop",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/LRjV-QSetcE"
+  },
+  "floral-runner": {
+    "alt": "Thick garland of hydrangeas, roses and eucalyptus along a table",
+    "width": 1600,
+    "height": 1066,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/nwboHnE9zi4"
+  },
+  "garden-table": {
+    "alt": "Guest table with candles, garden flowers and a patterned cloth",
+    "width": 1600,
+    "height": 2400,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/w5dzQO_I62k"
+  },
+  "rose-ring": {
+    "alt": "Gold ring stand with red and white roses in a reception hall",
+    "width": 1600,
+    "height": 2400,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/3NMB_jyLi0c"
+  },
+  "arch-table": {
+    "alt": "Long table facing cream arch panels trimmed with flowers",
+    "width": 1600,
+    "height": 2400,
+    "placeholder": true,
+    "source": "https://unsplash.com/photos/6xvXF__YTOw"
+  }
+}
