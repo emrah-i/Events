@@ -33,7 +33,11 @@ test('loads cleanly and fits every screen width', async ({ page }) => {
   for (const width of [320, 390, 620, 768, 900, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width}px`).toBe(0);
-    expect((await page.getByRole('banner').getByText('Events by Mira').boundingBox())!.height, `name on one line at ${width}px`).toBeLessThan(40);
+    expect(await page.getByRole('banner').evaluate(header => {
+      const [bar, mark] = [header, header.querySelector('.logo')!].map(part => part.getBoundingClientRect());
+      const next = [...header.querySelectorAll('nav, .button')].map(part => part.getBoundingClientRect()).filter(box => box.width);
+      return mark.width > 120 && mark.top >= bar.top && mark.bottom <= bar.bottom && next.every(box => box.left >= mark.right + 8);
+    }), `logo fits at ${width}px`).toBe(true);
     expect(await page.getByRole('banner').evaluate(header => {
       const row = header.firstElementChild!;
       const edge = row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight);
@@ -54,13 +58,26 @@ test('keeps the main button on the first screen', async ({ page, isMobile }) => 
   }
 });
 
-test('dims the lights and brings them back', async ({ page }) => {
+test('dims the lights on the whole page and brings them back', async ({ page }) => {
   await open(page);
-  await page.getByRole('button', { name: 'Dim the Lights' }).click();
-  await expect(page.locator('.hero')).toHaveAttribute('data-lights', 'low');
+  // Playwright scrolls when it has to retry a click on a moving button, and the header fills in once the page scrolls.
+  await page.locator('.hero-copy').evaluate(copy => Promise.all(copy.getAnimations({ subtree: true }).filter(item => item.timeline === document.timeline).map(item => item.finished)));
+  // The brightest channel of each part's background, from 0 to 255.
+  const brightness = () => page.evaluate(() => ['body', '.site-header', '.hero', '.room', '.request', '.request-card', '#name', '.site-footer', '.mobile-bar']
+    .map(part => Math.max(...getComputedStyle(document.querySelector(part)!).backgroundColor.match(/[\d.]+/g)!.slice(0, 3).map(Number))));
+  const before = await brightness();
+  // By keyboard, so the button's own hover fade isn't counted below.
+  await page.getByRole('button', { name: 'Dim the Lights' }).press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-lights', 'low');
   await expect(page.locator('.hero-candle img')).toHaveCSS('opacity', '1');
+  // Read right away: nothing may still be fading behind the rest.
+  expect(Math.max(...await brightness())).toBeLessThan(80);
+  expect(await page.evaluate(() => document.getAnimations().filter(item => item instanceof CSSTransition).length)).toBe(0);
+  // The page ignores clicks until the fade is over.
+  await page.waitForFunction(() => !document.getAnimations().some(item => (item.effect as KeyframeEffect).pseudoElement?.startsWith('::view-transition')));
   await page.getByRole('button', { name: 'Lights Up' }).click();
-  await expect(page.locator('.hero')).not.toHaveAttribute('data-lights');
+  await expect(page.locator('html')).not.toHaveAttribute('data-lights');
+  expect(await brightness()).toEqual(before);
 });
 
 test('the hall plan matches its list', async ({ page }) => {
@@ -73,9 +90,117 @@ test('the hall plan matches its list', async ({ page }) => {
 
 test('a celebration fills in the form', async ({ page }) => {
   await open(page);
-  await page.getByRole('link', { name: 'Check my date for Henna Night' }).click();
+  await page.getByRole('tab', { name: 'Henna Night' }).click();
+  await page.getByRole('link', { name: 'Check My Date for Henna Night' }).click();
   await expect(page.getByLabel('What’s the occasion?')).toHaveValue('henna');
   await expectOnScreen(page.locator('.field-hint'));
+});
+
+test('the string of lights shows one celebration at a time', async ({ page }) => {
+  await open(page);
+  const tabs = page.getByRole('tab');
+  await expect(tabs).toHaveCount(7);
+  const panels = page.getByRole('tabpanel');
+  await expect(panels).toHaveCount(1);
+  await expect(panels).toHaveAccessibleName('Weddings');
+  // Arrow keys move along the string and wrap around at the ends.
+  await tabs.nth(2).focus();
+  await page.keyboard.press('End');
+  await expect(tabs.last()).toBeFocused();
+  await expect(panels).toHaveAccessibleName('More Celebrations');
+  await page.keyboard.press('ArrowRight');
+  await expect(panels).toHaveCount(1);
+  await expect(panels).toHaveAccessibleName('Engagements');
+  await expect(panels.getByRole('link')).toHaveCount(1);
+});
+
+test('every other celebration can be found and requested', async ({ page }) => {
+  await open(page);
+  await page.getByRole('tab', { name: 'More Celebrations' }).click();
+  const panel = page.getByRole('tabpanel');
+  await expect(panel).toHaveCount(1);
+  const lists = panel.getByRole('list');
+  await expect(lists).toHaveCount(1);
+  await expect(lists).toHaveAccessibleName('Weddings');
+  await expect(lists.getByRole('link', { name: 'Walima' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Family & Holidays' }).click();
+  await expect(lists).toHaveCount(1);
+  await lists.getByRole('link', { name: 'Graduation' }).click();
+  await expect(page.getByLabel('What’s the occasion?')).toHaveValue('graduation');
+  await expectOnScreen(page.getByLabel('What’s the occasion?'));
+});
+
+test('a see-through note explains each of them', async ({ page, isMobile }) => {
+  await open(page);
+  await page.getByRole('tab', { name: 'More Celebrations' }).click();
+  const walima = page.getByRole('link', { name: 'Walima' });
+  await expect(walima).toHaveAccessibleDescription(/dinner after the nikkah.*\(Muslim\)\.$/);
+  const note = page.getByRole('tooltip');
+  if (isMobile) {
+    // A note on touch would cost a second tap.
+    await walima.tap();
+    await expect(page.getByLabel('What’s the occasion?')).toHaveValue('walima');
+    return;
+  }
+  for (const link of await page.locator('.more-groups .active a').all()) {
+    await link.hover();
+    await expect(note).toHaveCount(1);
+    const [left, right, width] = await note.evaluate(tip => { const box = tip.getBoundingClientRect(); return [box.left, box.right, innerWidth]; });
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(right).toBeLessThanOrEqual(width);
+  }
+  await walima.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await page.mouse.move(0, 0);
+  await expect(note).toHaveCount(1); // The others have faded out.
+  await expect(note).toHaveText(/dinner after the nikkah/);
+  await page.keyboard.press('Escape');
+  await expect(note).toHaveCount(0);
+});
+
+test('outlined buttons fill in without an edge, and the header leads to the designer', async ({ page, isMobile }) => {
+  await open(page);
+  const design = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Design Your Event' });
+  if (isMobile) return expect(design).toBeHidden();
+  await expect(design).toHaveAttribute('href', '/design');
+  const button = page.getByRole('button', { name: 'Dim the Lights' });
+  await button.hover();
+  await expect.poll(() => button.evaluate(item => { const { backgroundColor, boxShadow } = getComputedStyle(item); return boxShadow.startsWith(backgroundColor); })).toBe(true);
+});
+
+test('lights draw themselves when they reach the screen', async ({ page }) => {
+  await open(page);
+  const heading = page.locator('#looks-title');
+  await expect(heading.locator('.lit')).toHaveClass(/waiting/);
+  await heading.evaluate(item => item.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(heading.locator('.lit')).not.toHaveClass(/waiting/);
+  await expect(heading.locator('.bulb').last()).toHaveCSS('opacity', '1');
+});
+
+test('people who prefer less motion see everything right away', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await expect(page.locator('.waiting')).toHaveCount(0);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test('the landing photo reaches both sides and fades into the page', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await open(page);
+  for (const width of [1024, 1440, 1920, 2560, 3440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const { right, mask, fade, page: color } = await page.locator('.hero').evaluate(hero => ({
+      right: hero.querySelector('.hero-stage img')!.getBoundingClientRect().right,
+      mask: getComputedStyle(hero.querySelector('.hero-stage')!).maskImage,
+      fade: getComputedStyle(hero, '::after').backgroundImage,
+      page: getComputedStyle(document.body).backgroundColor,
+    }));
+    expect(right, `${width}px`).toBeGreaterThanOrEqual(width);
+    expect(mask).toMatch(/^linear-gradient\(90deg, rgba\(0, 0, 0, 0\)/);
+    // The fade ends in the page's own color, so nothing shows where the next part starts.
+    expect(fade.endsWith(`${color})`), fade).toBe(true);
+  }
 });
 
 test('a look opens larger, joins the request, and can be removed', async ({ page }) => {
@@ -154,7 +279,7 @@ test('shows the bottom button on phones only between the hero and the form', asy
   await open(page);
   const bar = page.locator('.mobile-bar');
   await expect(bar).not.toHaveAttribute('data-visible');
-  await page.locator('.celebrations li:nth-child(3)').scrollIntoViewIfNeeded();
+  await page.locator('.occasions').scrollIntoViewIfNeeded();
   await expect(bar).toHaveAttribute('data-visible');
   await page.locator('.request-card').scrollIntoViewIfNeeded();
   await expect(bar).not.toHaveAttribute('data-visible');
@@ -175,4 +300,20 @@ test.describe('without JavaScript', () => {
     await expect(page.getByText('The size of the stage')).toBeVisible();
     await expect(page.locator('noscript p')).toContainText('This form needs JavaScript.');
   });
+});
+
+test('opening the privacy note moves nothing else in the footer', async ({ page }) => {
+  await open(page);
+  for (const width of [320, 390, 820, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const places = () => page.locator('.site-footer').evaluate(footer => [...footer.querySelectorAll('.footer-brand, ul, .copyright, summary')].map(item => {
+      const [a, b] = [item.getBoundingClientRect(), footer.getBoundingClientRect()];
+      return [Math.round(a.left - b.left), Math.round(a.top - b.top)];
+    }));
+    const before = await places();
+    await page.getByText('How we use your details').click();
+    await expect(page.locator('.privacy p')).toBeVisible();
+    expect(await places(), `${width}px`).toEqual(before);
+    await page.getByText('How we use your details').click();
+  }
 });

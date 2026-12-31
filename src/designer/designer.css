@@ -1,0 +1,183 @@
+/* Loaded only with the stage designer. Colors come from the theme in src/styles.css. */
+/* Keeps whatever has focus clear of the bars that stay on screen. */
+html:has(.d-layout) { --stage: clamp(230px, 43svh, 500px); scroll-padding-block: calc(var(--header) + 64px) 96px; }
+.d-header { background: var(--color-page); box-shadow: 0 1px 0 var(--color-line); }
+.d-header .shell { width: 100%; padding-inline: 28px clamp(20px, 3vw, 44px); }
+.d-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(440px, 42vw, 600px)); }
+.d-stage { position: sticky; top: var(--header); height: calc(100svh - var(--header)); background: #dcd5ce; overflow: hidden; }
+.d-picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.d-picture { cursor: grab; touch-action: pan-y; }
+.d-close { touch-action: none; }
+.d-picture:active { cursor: grabbing; }
+.d-tip { position: absolute; inset: 32px auto auto 230px; font-size: .95rem; pointer-events: none; }
+.d-lights { position: absolute; z-index: 1; top: 20px; left: 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 11.500rem; min-height: 48px; padding-inline: 20px; border-radius: 99px; background: var(--color-page); font-weight: 600; cursor: pointer; transition: background-color var(--speed); }
+.d-lights:hover { background: var(--color-drape); }
+.d-move { position: absolute; top: 50%; right: 24px; display: grid; gap: 6px; transform: translateY(-50%); }
+.d-move button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-page); color: var(--color-ink); cursor: pointer; transition: background-color var(--speed); }
+.d-move button:hover:not(:disabled) { background: var(--color-drape); }
+.d-move button:disabled { color: var(--color-soft); cursor: default; }
+.d-last { opacity: 0; pointer-events: none; }
+.d-hold { opacity: 1; }
+.d-waiting { position: absolute; inset: auto 24px 45%; text-align: center; color: var(--color-soft); }
+.d-picture[data-ready] ~ .d-waiting { inset: 34px 24px auto; }
+.d-size { position: absolute; left: 28px; bottom: 54px; max-width: calc(100% - 300px); line-height: 1.35; }
+.d-size b { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; color: var(--color-ink); }
+.d-render { position: absolute; inset: auto 28px 20px; font-size: .9rem; line-height: 1.4; }
+.d-tools { position: absolute; right: 24px; bottom: 58px; display: flex; gap: 8px; }
+.d-tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 16px; border-radius: 99px; background: var(--color-page); font-weight: 600; color: var(--color-ink); cursor: pointer; transition: background-color var(--speed); }
+.d-tools button:hover:not(:disabled) { background: var(--color-drape); }
+.d-tools button:disabled { color: var(--color-soft); cursor: default; }
+.d-notice { position: absolute; inset: 84px 24px auto; width: fit-content; margin-inline: auto; padding: 12px 20px; border-radius: 8px; background: var(--color-ink); color: var(--color-page); font-weight: 600; visibility: hidden; }
+.d-notice[data-visible] { visibility: visible; }
+
+.d-panel { display: flex; flex-direction: column; min-height: calc(100svh - var(--header)); scroll-margin-top: var(--header); outline: none; }
+.d-panel > h1 { padding: 36px clamp(20px, 3vw, 44px) 20px; font-size: clamp(2rem, 3.200vw, 2.750rem); }
+.d-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 clamp(20px, 3vw, 44px) 12px; padding: 4px; border-radius: 10px; background: var(--color-drape); }
+.d-switch button { min-height: 44px; border-radius: 7px; font-weight: 600; cursor: pointer; transition: background-color var(--speed); }
+.d-switch button:hover { background: var(--color-drape-light); }
+.d-switch button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-page); }
+.d-count { max-width: 9rem; }
+.d-match { justify-self: start; }
+.d-send + .d-send { margin-top: -8px; }
+.d-send .check { min-height: 44px; font-size: 1.100rem; }
+.d-steps { position: sticky; z-index: 5; top: var(--header); display: flex; padding-inline: clamp(12px, calc(3vw - 12px), 32px); background: var(--color-page); border-bottom: 1px solid var(--color-line); }
+.d-steps button { position: relative; flex: 1 1 auto; min-height: 52px; padding-inline: 8px; font-weight: 600; color: var(--color-soft); cursor: pointer; }
+.d-steps button:hover { color: var(--color-ink); }
+.d-steps button[aria-current] { color: var(--color-ink); }
+.d-steps button[aria-current]::after { content: ""; position: absolute; inset: auto 8px -1px; height: 4px; border-radius: 4px 4px 0 0; background: var(--color-accent); }
+.d-body { flex: 1; display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px clamp(20px, 3vw, 44px) 40px; }
+.d-body > h2 { font-size: 1.75rem; outline: none; }
+.d-group { min-width: 0; }
+.d-group .field-label { margin-bottom: 12px; font-family: inherit; font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: inherit; }
+.d-hint { margin-top: -16px; font-size: .95rem; }
+.d-link { padding-block: 4px; font-weight: 600; color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.d-segments { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-segment, .d-tile, .d-swatch { position: relative; cursor: pointer; }
+.d-segment { flex: 1 1 auto; }
+.d-segment input, .d-tile input, .d-swatch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.d-segment > span { display: grid; place-items: center; min-height: 48px; padding-inline: 14px; border: 1.5px solid var(--color-edge); border-radius: 8px; font-weight: 600; white-space: nowrap; transition: background-color var(--speed), color var(--speed); }
+.d-segment:hover > span { background: var(--color-drape); }
+.d-segment input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-page); }
+
+.d-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.d-tile > span { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; height: 100%; padding: 10px 6px; border-radius: 8px; background: var(--color-drape-light); text-align: center; line-height: 1.25; transition: background-color var(--speed), box-shadow var(--speed); }
+.d-tile b { font-weight: 600; font-size: .9rem; }
+.d-tile small { display: block; margin-top: 3px; font-size: .9rem; color: var(--color-soft); }
+.d-tile img, .d-none { width: 100%; height: 72px; object-fit: contain; }
+.d-tile img[width="160"] { height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.d-none { fill: none; stroke: var(--color-edge); stroke-width: 2; }
+.d-tile:hover > span { background: var(--color-drape); }
+.d-tile input:checked + span { background: var(--color-drape); box-shadow: inset 0 0 0 2.500px var(--color-accent); }
+.d-tile input:focus-visible + span, .d-segment input:focus-visible + span { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.d-tick { position: absolute; top: 8px; right: 8px; box-sizing: content-box; padding: 4px; border-radius: 50%; background: var(--color-accent); color: var(--color-page); visibility: hidden; }
+.d-check input:checked + span .d-tick { visibility: visible; }
+.d-flowers, .d-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.d-few { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.d-swatches { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -4px; }
+.d-swatch { width: 44px; height: 44px; }
+.d-swatch svg { width: 100%; height: 100%; border-radius: 50%; }
+.d-swatch circle { stroke: color-mix(in srgb, var(--color-ink) 28%, transparent); stroke-width: 1; }
+.d-swatch:hover svg { background: var(--color-drape); }
+.d-swatch input:checked + svg { box-shadow: inset 0 0 0 3px var(--color-accent); }
+.d-swatch input:focus-visible + svg { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+.d-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.d-looks button { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; height: 100%; padding: 8px 6px 10px; border-radius: 8px; background: var(--color-drape-light); font-size: .9rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color var(--speed); }
+.d-looks button:hover { background: var(--color-drape); }
+.d-looks img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+
+.d-parts { display: grid; gap: 8px; }
+.d-parts li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 10px; border-radius: 8px; background: var(--color-drape-light); }
+.d-parts li.active { background: var(--color-drape); box-shadow: inset 0 0 0 2.500px var(--color-accent); }
+.d-part { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 4px 8px 10px; text-align: left; line-height: 1.25; cursor: pointer; }
+.d-part img { flex: none; width: 48px; height: 48px; object-fit: contain; }
+.d-part small { display: block; font-size: .85rem; color: var(--color-soft); }
+.d-part b { font-weight: 600; }
+
+.d-credits { padding-top: 16px; border-top: 1px solid var(--color-line); font-size: .9rem; }
+.d-credits summary { min-height: 44px; padding-block: 10px; font-weight: 600; cursor: pointer; }
+.d-credits a { text-decoration: underline; text-underline-offset: 3px; }
+.d-credits ul { display: grid; gap: 6px; margin-top: 10px; }
+
+.d-recipe > div { display: grid; grid-template-columns: 8.500rem minmax(0, 1fr); gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--color-line); }
+.d-recipe dt { color: var(--color-soft); }
+.d-recipe dd { font-weight: 600; }
+.d-recipe dd::first-letter { text-transform: uppercase; }
+.d-share { display: flex; flex-wrap: wrap; gap: 10px; }
+.d-share + .d-hint { margin-top: 0; }
+.d-form form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.d-next { position: sticky; z-index: 5; bottom: 0; display: flex; gap: 10px; padding: 14px clamp(20px, 3vw, 44px); background: var(--color-page); border-top: 1px solid var(--color-line); }
+.d-next .button-primary { flex: 1; }
+.d-back { flex: none; width: 52px; padding: 0; }
+
+@media (max-width: 899px) {
+  html:has(.d-layout) { scroll-padding-top: calc(var(--header) + var(--stage) + 64px); }
+  html:has([data-step="request"]) { scroll-padding-top: calc(var(--header) + 64px); }
+  .d-layout { grid-template-columns: minmax(0, 1fr); }
+  .d-stage { z-index: 6; height: var(--stage); }
+  .d-render { inset: auto 176px 14px 14px; font-size: .8rem; }
+  .d-render span { display: none; }
+  .d-size { display: none; }
+  .d-tools { right: 12px; bottom: 12px; pointer-events: none; }
+
+  .d-tools button { width: 44px; justify-content: center; padding: 0; font-size: 0; gap: 0; pointer-events: auto; }
+  .d-tip { display: none; }
+  .d-lights { top: 10px; left: 12px; min-width: 0; min-height: 44px; padding-inline: 16px; font-size: .95rem; }
+  .d-move { right: 12px; }
+  /* Dragging turns it, so phones only need the zoom. */
+  .d-move button:nth-child(n+3) { display: none; }
+  .d-notice { inset: 60px 16px auto; font-size: .95rem; }
+  .d-panel { min-height: 0; scroll-margin-top: calc(var(--header) + var(--stage)); }
+  .d-panel > h1 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .d-switch { margin: 12px 20px 4px; }
+  .d-steps { top: calc(var(--header) + var(--stage)); padding-inline: 8px; }
+  .d-steps button { padding-inline: 4px; }
+  .d-body { padding-top: 24px; gap: 28px; }
+  /* The form needs the whole screen, so the picture scrolls away with the page. */
+  [data-step="request"] .d-stage { position: relative; top: 0; }
+  [data-step="request"] .d-steps { top: var(--header); }
+  [data-step="request"].d-layout .d-panel { scroll-margin-top: var(--header); }
+}
+@media (max-width: 619px) {
+  .d-steps button { font-size: .95rem; }
+  .d-header .shell { padding-inline: 20px; }
+  .d-looks { display: flex; margin-inline: calc(clamp(20px, 3vw, 44px) * -1); padding-inline: clamp(20px, 3vw, 44px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .d-looks li { flex: 0 0 148px; scroll-snap-align: center; }
+  .d-tile b { font-size: .85rem; }
+  .d-next { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 379px) {
+  /* Still read aloud. */
+  .d-home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .d-steps { padding-inline: 4px; }
+  .d-steps button { padding-inline: 2px; font-size: .84rem; }
+}
+
+/* The room and everything around it go dark together. */
+[data-lights] .d-stage { background: #4a372b; }
+[data-lights] .d-tile img, [data-lights] .d-looks img, [data-lights] .d-part img { filter: brightness(.8); }
+[data-lights] .d-swatch circle { stroke: var(--color-edge); }
+
+/* In front of the stage, light with a dark edge, so it shows on white cloth and in the dark. */
+.d-mark { position: absolute; top: 60%; left: 50%; display: grid; justify-items: center; gap: .35em; transform: translate(-50%, -50%); --color-accent: #fff; color: #fff; font-weight: 600; font-size: clamp(.9rem, 1.400vw, 1.300rem); line-height: 1.1; opacity: .72; filter: drop-shadow(0 0 5px rgb(20 30 26 / .8)); pointer-events: none; user-select: none; }
+.d-mark .logo { height: 3.900em; }
+
+.d-sub { font-size: 1.250rem; }
+.d-kept { position: relative; }
+.d-kept .d-drop { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--color-page); color: var(--color-ink); }
+.d-palettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; }
+.d-palettes button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border-radius: 8px; background: var(--color-drape-light); font-weight: 600; font-size: .95rem; text-align: left; line-height: 1.25; cursor: pointer; transition: background-color var(--speed); }
+.d-palettes button:hover { background: var(--color-drape); }
+.d-palettes svg { flex: none; width: 58px; height: 23px; }
+.d-palettes circle { stroke: var(--color-edge); stroke-width: 1; }
+.d-under { margin-top: 8px; font-size: .95rem; }
+.d-estimate { font-size: 1.150rem; }
+
+/* Beside the stage, the narrowest panel still holds all six steps. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .d-size { display: none; }
+  .d-steps { padding-inline: 12px; }
+  .d-steps button { padding-inline: 4px; font-size: .92rem; }
+}

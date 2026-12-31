@@ -1,7 +1,7 @@
 import { createSignal, For, onMount, Show } from 'solid-js';
 import { selectedLook, selectedType, selectLook, selectType } from '../lib/selection';
 import { createSubmission } from '../lib/submission';
-import { eventTypes, guestRanges, looks, price, site, startingAt } from '../shared/content';
+import { guestRanges, looks, mainTypes, moreCelebrations, otherType, price, site, startingAt } from '../shared/content';
 import { noteLimit, validateFields } from '../shared/inquiry';
 import type { Method } from '../shared/validate';
 import { Choices, Field, FieldError, invalid } from './fields';
@@ -15,7 +15,8 @@ const contactFields = {
 } as const;
 const replies = { text: 'text you', whatsapp: 'message you on WhatsApp', email: 'email you' };
 
-export function RequestForm() {
+/** Pass `design` or `table` to send a finished stage or guest table along with the request. */
+export function RequestForm(props: { design?: string; table?: string }) {
   const form = createSubmission(validateFields);
   const [undecided, setUndecided] = createSignal(false);
   const [method, setMethod] = createSignal<Method>('text');
@@ -34,6 +35,8 @@ export function RequestForm() {
     <form method="post" action="/api/inquiries" aria-label="Event request" novalidate aria-busy={form.sending()}
       onSubmit={form.submit} onFocusIn={form.startVerification}
       onInput={event => form.clearError((event.target as HTMLInputElement).name)}>
+      <Show when={props.design}><input type="hidden" name="design" value={props.design} /></Show>
+      <Show when={props.table}><input type="hidden" name="table" value={props.table} /></Show>
       <Show when={look()}>{chosen => <div class="chosen-look">
         <input type="hidden" name="look" value={chosen().name} />
         <Photo id={chosen().photo} sizes="64px" decorative />
@@ -44,7 +47,11 @@ export function RequestForm() {
         <select id="type" name="type" class="control" required {...invalid('type', form.errors().type)}
           onChange={event => selectType(event.currentTarget.value)}>
           <option value="" selected={!selectedType()}>Choose one</option>
-          <For each={eventTypes}>{item => <option value={item.id} selected={selectedType() === item.id}>{item.name}</option>}</For>
+          <For each={mainTypes}>{item => <option value={item.id} selected={selectedType() === item.id}>{item.name}</option>}</For>
+          <For each={moreCelebrations.groups}>{group => <optgroup label={group.name}>
+            <For each={group.items}>{item => <option value={item.id} selected={selectedType() === item.id}>{item.name}</option>}</For>
+          </optgroup>}</For>
+          <option value={otherType.id} selected={selectedType() === otherType.id}>{otherType.name}</option>
         </select>
         <Show when={startingAt(selectedType())}>{amount => <p class="field-hint">From {price(amount())}</p>}</Show>
       </Field>

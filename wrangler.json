@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "events-website",
+  "name": "events",
   "main": "src/server/index.ts",
   "compatibility_date": "2026-11-05",
   "workers_dev": false,
@@ -28,19 +28,13 @@
       }
     },
     "production": {
-      "name": "events-website",
+      "name": "events",
       "workers_dev": false,
       "preview_urls": false,
       "routes": [
         { "pattern": "eventsbymira.com", "custom_domain": true },
         { "pattern": "www.eventsbymira.com", "custom_domain": true }
       ],
-      "vars": {
-        "ENVIRONMENT": "production",
-        "SITE_URL": "https://eventsbymira.com",
-        "EMAIL_FROM": "",
-        "LEAD_EMAIL": ""
-      },
       "ratelimits": [
         {
           "name": "RATE_LIMITER",

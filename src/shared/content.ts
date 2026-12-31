@@ -1,5 +1,6 @@
 import celebrationList from '../content/celebrations.json';
 import lookList from '../content/looks.json';
+import moreList from '../content/more-celebrations.json';
 import photoList from '../content/photos.json';
 import siteConfig from '../content/site.json';
 
@@ -10,22 +11,29 @@ type Review = { name: string; occasion?: string; text: string };
 export const site = { ...siteConfig, reviews: siteConfig.reviews as Review[] };
 export const telephone = site.phone && `tel:${site.phone.replace(/[^+\d]/g, '').replace(/^(\d{10})$/, '+1$1')}`;
 
-export type Celebration = { id: string; name: string; turkish: string; from: number; photo: PhotoId; line: string; action: string };
+export type Celebration = { id: string; name: string; turkish: string; from: number; photo: PhotoId; line: string };
 export const celebrations = celebrationList as Celebration[];
 export const price = (amount: number) => `$${amount.toLocaleString('en-US')}`;
 export const startingAt = (id: string) => celebrations.find(item => item.id === id)?.from;
 export const lowestPrice = Math.min(...celebrations.map(item => item.from));
 
+/** Everything else we decorate, shown together under the last charm. Each has its own type on the request form. */
+export const moreCelebrations = moreList as { photos: PhotoId[]; groups: { id: string; name: string; items: { id: string; name: string; /** One line for customers who don’t know the word. */ about: string; /** Whose tradition it is, shown in parentheses. */ tradition?: string }[] }[] };
+
 export type Look = { photo: PhotoId; name: string };
 export const looks = lookList as Look[];
 
-export const eventTypes = [
+export const mainTypes = [
   { id: 'wedding', name: 'Wedding' },
   { id: 'engagement', name: 'Engagement or promise' },
   { id: 'henna', name: 'Henna night' },
+  { id: 'baby', name: 'Baby’s celebration' },
   { id: 'family', name: 'Birthday or family event' },
-  { id: 'other', name: 'Something else' },
+  { id: 'anniversary', name: 'Anniversary' },
 ];
+export const otherType = { id: 'other', name: 'Something else' };
+/** Every type a request can have. */
+export const eventTypes = [...mainTypes, ...moreCelebrations.groups.flatMap(group => group.items), otherType];
 
 export const guestRanges = ['Under 50', '50 to 100', '100 to 200', '200 to 300', 'More than 300', 'Not sure yet'];
 
@@ -58,6 +66,10 @@ export const pages = {
   '/': {
     title: `Wedding, Engagement, and Henna Night Decor in the DMV | ${site.businessName}`,
     description: `Stage, table, and hall decor for weddings, engagements, henna nights, and family events in ${site.area}. We set it all up and take it all down.`,
+  },
+  '/design': {
+    title: `Design Your Stage and Guest Tables | ${site.businessName}`,
+    description: 'Choose the backdrop, arch, flowers, seats, and lettering for your stage, and dress your guest tables to match. See a computer picture and send it to us with your date.',
   },
   '/404': { title: `Page Not Found | ${site.businessName}`, description: 'This page doesn’t exist.' },
 };

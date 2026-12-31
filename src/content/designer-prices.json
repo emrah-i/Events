@@ -1,0 +1,26 @@
+{
+  "confirmed": false,
+  "size": { "s": 400, "m": 550, "l": 800, "x": 1100 },
+  "drape": { "pleats": 0, "swags": 120, "curtains": 100, "flowers": 450, "greenery": 250, "shimmer": 300, "none": -150 },
+  "fabric": { "smooth": 0, "sheer": 0, "velvet": 80 },
+  "frame": { "ring": 150, "arch": 150, "square": 150, "panels": 250, "wavy": 200, "heart": 200, "hexagon": 150, "triple": 400, "fan": 350, "canopy": 700, "screen": 300, "moon": 200, "half": 300, "layered": 250, "none": 0 },
+  "fill": { "open": 0, "cover": 80, "drape": 80, "scarf": 60, "greenery": 150, "tied": 120 },
+  "cover": { "corners": 250, "top": 220, "full": 550, "side": 250, "base": 220, "none": 0 },
+  "amount": { "1": 0.7, "2": 1, "3": 1.4 },
+  "bloom": { "any": 1, "fresh": 1.6, "silk": 1 },
+  "sign": { "none": 0, "vinyl": 90, "cutout": 140, "neon": 180, "acrylic": 120 },
+  "seat": { "sofa": 250, "chaise": 280, "chairs": 180, "table": 180, "sweetheart": 140, "throne": 200, "peacock": 120, "none": 0 },
+  "extras": { "candles": 80, "floor": 220, "pillars": 260, "bulbs": 90, "balloons": 280, "carpet": 80, "riser": 300, "fairy": 120, "uplights": 120, "chandelier": 200, "hanging": 450, "candelabra": 120, "lanterns": 60, "cake": 90, "petals": 30, "butterflies": 50, "towers": 350, "front": 300, "bows": 60, "poufs": 80, "aisle": 240, "trees": 500 },
+  "letter": 65,
+  "welcome": 80,
+  "table": {
+    "shape": { "round": 25, "long": 35 },
+    "linen": { "smooth": 0, "velvet": 20, "sequin": 25 },
+    "layer": { "none": 0, "runner": 12, "overlay": 18 },
+    "center": { "low": 75, "tall": 130, "vase": 120, "garland": 80, "buds": 45, "floating": 50, "lantern": 60, "candelabra": 120, "none": 0 },
+    "charger": { "none": 0, "gold": 2, "silver": 2, "white": 2, "clear": 3 },
+    "napkin": { "none": 0, "flat": 1, "ring": 2, "fan": 1.5 },
+    "chairs": { "plain": 0, "sash": 2.5, "cover": 5 },
+    "touches": { "votives": 12, "tapers": 18, "petals": 6, "number": 5, "menus": 15, "favors": 30, "lights": 8 }
+  }
+}

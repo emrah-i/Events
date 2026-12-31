@@ -1,6 +1,8 @@
 [
-  { "id": "wedding", "name": "Weddings", "turkish": "Düğün", "from": 3500, "photo": "long-table", "line": "A decorated stage, flowers and candles along the head table, and a room your guests can celebrate in all night.", "action": "Check my wedding date" },
-  { "id": "engagement", "name": "Engagements", "turkish": "Söz, şerbet, nişan", "from": 1500, "photo": "two-chairs", "line": "A backdrop for the two of you, flowers for the sherbet table, and a tray for the rings. At home or in a hall.", "action": "Check my date" },
-  { "id": "henna", "name": "Henna Night", "turkish": "Kına gecesi", "from": 1500, "photo": "rose-candles", "line": "Deep red, gold, and candlelight around the bride’s seat, with the tray ready to carry in.", "action": "Check my date" },
-  { "id": "family", "name": "Birthdays & Family", "turkish": "", "from": 650, "photo": "balloon-ring", "line": "Birthdays, baby showers, and big family dinners, from one backdrop to the whole room.", "action": "Check my date" }
+  { "id": "engagement", "name": "Engagements", "turkish": "Söz, şerbet, nişan", "from": 1500, "photo": "two-chairs", "line": "A backdrop for the two of you, flowers for the sherbet table, and a tray for the rings. At home or in a hall." },
+  { "id": "henna", "name": "Henna Night", "turkish": "Kına gecesi", "from": 1500, "photo": "rose-candles", "line": "Deep red, gold, and candlelight around the bride’s seat, with the tray ready to carry in." },
+  { "id": "wedding", "name": "Weddings", "turkish": "Düğün", "from": 3500, "photo": "long-table", "line": "A decorated stage, flowers and candles along the head table, and a room your guests can celebrate in all night." },
+  { "id": "baby", "name": "Baby Celebrations", "turkish": "Beşik Toyu", "from": 650, "photo": "balloon-arch", "line": "A soft backdrop, balloons, and flowers for the day everyone gathers to meet the baby." },
+  { "id": "family", "name": "Birthdays & Family", "turkish": "", "from": 650, "photo": "balloon-ring", "line": "Birthdays, baby showers, and big family dinners, from one backdrop to the whole room." },
+  { "id": "anniversary", "name": "Anniversaries", "turkish": "Yıl dönümü", "from": 650, "photo": "floral-runner", "line": "Flowers and candles for a table for two or a room full of family, in the colors you were married in." }
 ]

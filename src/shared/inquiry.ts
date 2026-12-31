@@ -1,20 +1,13 @@
 import { eventTypes, guestRanges, looks } from './content';
-import { clean, contactErrors, hasControl, isUpcoming, isUuid, methods, normalizeContact, singleLine, type Method } from './validate';
+import { clean, contactErrors, hasControl, isUpcoming, methods, normalizeContact, singleLine, type Method } from './validate';
 
 export const fieldNames = ['type', 'date', 'undecided', 'guests', 'place', 'look', 'name', 'method', 'contact', 'note'] as const;
 export type FieldName = typeof fieldNames[number];
 export type FieldErrors = Partial<Record<FieldName, string>>;
 export const noteLimit = 1500;
 
-export type Inquiry = {
-  type: string; /** Empty when the date isn't decided. */ date: string; guests: string; place: string; look: string;
-  name: string; method: Method; contact: string; note: string;
-  key: string; token: string;
-};
-
 const types = new Set(eventTypes.map(item => item.id));
 const lookNames = new Set(looks.map(look => look.name));
-const allowed = new Set<string>([...fieldNames, 'key', 'token', 'website']);
 
 export function validateFields(input: Partial<Record<FieldName, string>>): FieldErrors {
   const value = (name: FieldName) => clean(input[name]);
@@ -31,28 +24,4 @@ export function validateFields(input: Partial<Record<FieldName, string>>): Field
   if (value('note').length > noteLimit) errors.note = `Keep this under ${noteLimit.toLocaleString('en-US')} characters`;
   else if (hasControl(value('note'))) errors.note = 'Remove the unusual characters';
   return errors;
-}
-
-type Result = { ok: true; data: Inquiry } | { ok: false; message: string; fields?: FieldErrors };
-
-export function validateInquiry(value: unknown): Result {
-  if (!value || typeof value !== 'object' || Array.isArray(value)
-    || Object.entries(value).some(([name, item]) => !allowed.has(name) || typeof item !== 'string')) {
-    return { ok: false, message: 'Send a valid request.' };
-  }
-  const input = value as Record<string, string>;
-  const token = input.token ?? '';
-  if (!isUuid(input.key ?? '') || token.length > 2048) return { ok: false, message: 'Refresh the page, then try again.' };
-  const fields = validateFields(input);
-  if (Object.keys(fields).length) return { ok: false, message: 'Check the highlighted fields.', fields };
-  const method = input.method as Method;
-  return {
-    ok: true,
-    data: {
-      type: input.type, date: clean(input.undecided) ? '' : input.date, guests: clean(input.guests),
-      place: clean(input.place), look: clean(input.look), name: clean(input.name), method,
-      contact: normalizeContact(method, clean(input.contact))!, note: clean(input.note),
-      key: input.key.toLowerCase(), token,
-    },
-  };
 }

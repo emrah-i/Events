@@ -1,11 +1,13 @@
 import { createSignal, onCleanup, onMount, Show } from 'solid-js';
-import { dimmed, setDimmed } from '../lib/selection';
+import { switchLights } from '../lib/lights';
+import { dimmed } from '../lib/selection';
 import { photo, price, site, startingAt } from '../shared/content';
 import { Icon } from './Icon';
+import { Lit } from './Lights';
 import { photoSources } from './Photo';
 
 export const wide = '(min-width: 620px)';
-export const wideSizes = 'min(100vw, 1760px)';
+export const wideSizes = '100vw';
 
 /** The same table photographed twice. The candlelit version loads after the page settles, or as soon as someone reaches for the button. */
 export function Hero() {
@@ -19,14 +21,15 @@ export function Hero() {
   });
 
   async function toggle() {
+    const low = !dimmed();
     setCandle(true);
-    if (!dimmed()) await candleImage?.decode().catch(() => {});
-    setDimmed(!dimmed());
+    if (low) await candleImage?.decode().catch(() => {});
+    switchLights(low);
   }
 
-  return <section class="hero" data-lights={dimmed() ? 'low' : undefined} aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title">Wedding and Event Decor, <span class="lights-underline">Set Up for You</span></h1>
+  return <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero-copy"><div>
+      <h1 id="hero-title">Wedding and Event Decor, <Lit>Set Up for You</Lit></h1>
       <p class="lead">We decorate your stage and tables with draping, flowers, and candles, then take it all down. Serving {site.area}.</p>
       <div id="hero-actions" class="hero-actions">
         <a class="button button-primary" href="#request">Check My Date</a>
@@ -36,7 +39,7 @@ export function Hero() {
         </button>
       </div>
       <p class="hero-prices">Birthdays from {price(startingAt('family')!)}. Weddings from {price(startingAt('wedding')!)}.</p>
-    </div>
+    </div></div>
     <div class="hero-stage">
       <picture>
         <source media={wide} srcset={photoSources('stage-day-wide')} sizes={wideSizes} width={photo('stage-day-wide').width} height={photo('stage-day-wide').height} />

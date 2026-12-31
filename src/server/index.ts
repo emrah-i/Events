@@ -1,8 +1,8 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { site } from '../shared/content';
-import { validateInquiry } from '../shared/inquiry';
 import type { Env } from './env';
+import { validateInquiry } from './inquiry';
 import { sendInquiryEmails } from './notifications';
 
 export const app = new Hono<{ Bindings: Env }>();
@@ -14,7 +14,7 @@ const isLocalOrigin = (origin: string) => {
 
 app.use('*', async (context, next) => {
   const url = new URL(context.req.url);
-  if (context.env.ENVIRONMENT === 'production' && site.url) {
+  if (context.env.ENVIRONMENT !== 'staging' && site.url) {
     const canonical = new URL(site.url);
     if (url.origin !== canonical.origin && (url.hostname === canonical.hostname || url.hostname === `www.${canonical.hostname}`)) {
       canonical.pathname = url.pathname;
@@ -23,7 +23,7 @@ app.use('*', async (context, next) => {
     }
   }
   await next();
-  if (context.env.ENVIRONMENT !== 'production') context.header('X-Robots-Tag', 'noindex, nofollow');
+  if (context.env.ENVIRONMENT === 'staging') context.header('X-Robots-Tag', 'noindex, nofollow');
   if (url.pathname.startsWith('/api/')) {
     context.header('Cache-Control', 'no-store');
     context.header('X-Content-Type-Options', 'nosniff');
@@ -41,14 +41,14 @@ app.post('/api/inquiries', bodyLimit({
   // Only a staging Worker on this computer may accept requests without sending email.
   const local = env.ENVIRONMENT === 'staging' && isLocalHost(url.hostname);
   const origin = context.req.header('Origin') ?? '';
-  if (local ? !isLocalOrigin(origin) : origin !== (env.SITE_URL || url.origin)) {
+  if (local ? !isLocalOrigin(origin) : origin !== url.origin) {
     return context.json({ message: 'Send the form from our website.' }, 403);
   }
   if (context.req.header('Content-Type')?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') {
     return context.json({ message: 'Send a JSON request.' }, 415);
   }
-  if (!local && (env.ENVIRONMENT !== 'production' || !env.RATE_LIMITER || !env.TURNSTILE_SECRET_KEY
-    || !site.turnstileSiteKey || !env.RESEND_API_KEY || !env.EMAIL_FROM || !env.LEAD_EMAIL)) {
+  if (!local && (env.ENVIRONMENT === 'staging' || !env.RATE_LIMITER || !env.TURNSTILE_SECRET_KEY
+    || !site.turnstileSiteKey || !env.RESEND_API_KEY)) {
     return context.json(unavailable, 503);
   }
 

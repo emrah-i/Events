@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
+import { leadEmail } from '../src/server/email';
 import type { Env } from '../src/server/env';
 import { inquiry } from './fixtures';
 
@@ -8,7 +9,6 @@ vi.mock('../src/content/site.json', async original => ({
 const { app } = await import('../src/server/index');
 
 const production = {
-  ENVIRONMENT: 'production', SITE_URL: 'https://events.example', EMAIL_FROM: 'hello@events.example', LEAD_EMAIL: 'owner@events.example',
   RESEND_API_KEY: 'resend-key', TURNSTILE_SECRET_KEY: 'turnstile-key', RATE_LIMITER: { limit: async () => ({ success: true }) },
   ASSETS: { fetch: async () => new Response('page') },
 } as unknown as Env;
@@ -39,7 +39,7 @@ it('verifies the visitor, then emails the owner and the customer once', async ()
   expect(calls[0].url).toContain('turnstile');
   expect(emails()).toHaveLength(1);
   expect(emails()[0].init.headers).toMatchObject({ Authorization: 'Bearer resend-key', 'Idempotency-Key': `events/inquiry/${inquiry().key}` });
-  expect(JSON.parse(String(emails()[0].init.body)).map((email: { to: string[] }) => email.to[0])).toEqual(['owner@events.example', 'ayse@example.com']);
+  expect(JSON.parse(String(emails()[0].init.body)).map((email: { to: string[] }) => email.to[0])).toEqual([leadEmail, 'ayse@example.com']);
 });
 
 it('says so when email could not be sent', async () => {
@@ -71,7 +71,7 @@ it('rejects malformed requests', async () => {
 
 it('refuses requests while production is not fully set up', async () => {
   const { calls } = services();
-  for (const name of ['RESEND_API_KEY', 'TURNSTILE_SECRET_KEY', 'EMAIL_FROM', 'LEAD_EMAIL', 'RATE_LIMITER'] as const) {
+  for (const name of ['RESEND_API_KEY', 'TURNSTILE_SECRET_KEY', 'RATE_LIMITER'] as const) {
     expect((await post({ ...production, [name]: undefined }, inquiry())).status).toBe(503);
   }
   expect(calls).toEqual([]);

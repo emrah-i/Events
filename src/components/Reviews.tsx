@@ -6,8 +6,8 @@ export function Reviews() {
   return <Show when={site.reviews.length}>
     <section class="reviews" aria-labelledby="reviews-title">
       <div class="shell section">
-        <h2 id="reviews-title">Kind Words</h2>
-        <ul role="list" class="review-list">
+        <h2 id="reviews-title" data-reveal>Kind Words</h2>
+        <ul role="list" class="review-list" data-reveal="each">
           <For each={site.reviews}>{review => <li>
             <blockquote>{review.text}</blockquote>
             <p>{review.name}<Show when={review.occasion}>, {review.occasion}</Show></p>

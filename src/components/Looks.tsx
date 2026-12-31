@@ -2,6 +2,7 @@ import { createSignal, For, lazy, Show, Suspense } from 'solid-js';
 import { selectLook } from '../lib/selection';
 import { looks, photo } from '../shared/content';
 import { Icon } from './Icon';
+import { Lit } from './Lights';
 import { Photo } from './Photo';
 
 const Lightbox = lazy(() => import('./Lightbox'));
@@ -11,11 +12,11 @@ export function Looks() {
   let strip!: HTMLUListElement;
   const move = (direction: number) => strip.scrollBy({ left: direction * strip.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
-  return <section id="looks" aria-labelledby="looks-title">
+  return <section id="looks" class="looks" aria-labelledby="looks-title">
     <div class="section">
       <div class="shell section-head">
-        <div>
-          <h2 id="looks-title">Looks to <span class="lights-underline">Start From</span></h2>
+        <div data-reveal>
+          <h2 id="looks-title">Looks to <Lit>Start From</Lit></h2>
           <p class="after-heading">See something you like? Add it to your request, and we’ll change the colors, size, and flowers to suit you.</p>
         </div>
         <div class="strip-buttons">
@@ -23,7 +24,7 @@ export function Looks() {
           <button type="button" class="button button-quiet" aria-label="More looks" onClick={() => move(1)}><Icon name="next" size={16} /></button>
         </div>
       </div>
-      <ul role="list" class="strip" data-scroll ref={strip}>
+      <ul role="list" class="strip" data-scroll data-reveal="each" ref={strip}>
         <For each={looks}>{(look, index) => <li classList={{ tall: photo(look.photo).height > photo(look.photo).width }}>
           <button type="button" class="look-photo" aria-label={`View ${look.name} larger`} onClick={() => setOpen(index())}>
             <Photo id={look.photo} decorative sizes="(min-width: 620px) 690px, 78vw" />

@@ -1,29 +1,29 @@
 {
   "stage-day-wide": {
     "alt": "Draped white backdrop, head table and flower beds under full room lighting",
-    "width": 1600,
-    "height": 1066,
+    "width": 3200,
+    "height": 2132,
     "placeholder": true,
     "source": "https://unsplash.com/photos/op4qABMNs6s"
   },
   "stage-day-tall": {
     "alt": "Draped white backdrop, head table and flower beds under full room lighting",
-    "width": 930,
-    "height": 1394,
+    "width": 1600,
+    "height": 2398,
     "placeholder": true,
     "source": "https://unsplash.com/photos/op4qABMNs6s"
   },
   "stage-candle-wide": {
     "alt": "The same head table lit only by candles",
-    "width": 1600,
-    "height": 1066,
+    "width": 3200,
+    "height": 2134,
     "placeholder": true,
     "source": "https://unsplash.com/photos/9TJfi2BSVc0"
   },
   "stage-candle-tall": {
     "alt": "The same head table lit only by candles",
-    "width": 1080,
-    "height": 1620,
+    "width": 1600,
+    "height": 2400,
     "placeholder": true,
     "source": "https://unsplash.com/photos/bMGG7FKSISg"
   },

@@ -1,6 +1,6 @@
 // Usage: npm run photos:prepare -- /folder/of/photos
 // Name each source photo after an id in src/content/photos.json (for example rose-box.jpg).
-// Writes 480, 960 and full-width WebP files and records the real dimensions.
+// Writes WebP files in several widths and records the real dimensions.
 import { execFile } from 'node:child_process';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
@@ -14,7 +14,8 @@ if (!inputDirectory) {
   process.exit(1);
 }
 
-const maxWidth = 1600;
+/** The two landing photos fill the widest screens. Every other photo is shown much smaller. */
+const maxWidth = id => /^stage-.*-wide$/.test(id) ? 3200 : 1600;
 const contentFile = new URL('../src/content/photos.json', import.meta.url);
 const output = resolve(import.meta.dirname, '../public/images');
 const photos = JSON.parse(await readFile(contentFile, 'utf8'));
@@ -25,8 +26,8 @@ const sources = new Map((await readdir(resolve(inputDirectory)))
 async function prepare([id, source]) {
   const { stdout } = await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=s=x:p=0', source]);
   const [sourceWidth, sourceHeight] = stdout.trim().split('x').map(Number);
-  const full = Math.min(maxWidth, sourceWidth);
-  for (const [width, quality, suffix] of [[480, 74, '-480'], [960, 74, '-960'], [full, 76, '']]) {
+  const full = Math.min(maxWidth(id), sourceWidth);
+  for (const [width, quality, suffix] of [[480, 74, '-480'], [960, 76, '-960'], [1600, 78, '-1600'], [2400, 76, '-2400'], [full, full > 2400 ? 72 : 78, '']]) {
     if (suffix && width >= full) continue;
     await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', source, '-vf', `scale=${width}:-2`, '-frames:v', '1', '-c:v', 'libwebp', '-quality', String(quality), '-compression_level', '6', join(output, `${id}${suffix}.webp`)]);
   }

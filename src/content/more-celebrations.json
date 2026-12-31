@@ -1,0 +1,50 @@
+{
+  "photos": ["rose-ring", "stage-hall", "garden-table", "sofa-stage", "arch-table"],
+  "groups": [
+    { "id": "ceremonies", "name": "Weddings", "items": [
+      { "id": "reception", "name": "Reception", "about": "The dinner and party after the ceremony." },
+      { "id": "nikkah", "name": "Nikkah", "about": "The marriage ceremony, where the couple agree to their contract.", "tradition": "Muslim" },
+      { "id": "walima", "name": "Walima", "about": "The dinner after the nikkah, traditionally hosted by the groom’s family.", "tradition": "Muslim" },
+      { "id": "mehndi", "name": "Mehndi", "about": "A night of henna, music, and dancing before the wedding.", "tradition": "South Asian" },
+      { "id": "haldi", "name": "Haldi", "about": "Family bless the couple with turmeric paste before the wedding.", "tradition": "South Asian" },
+      { "id": "sangeet", "name": "Sangeet", "about": "An evening when both families sing and dance before the wedding.", "tradition": "Indian" },
+      { "id": "baraat", "name": "Baraat", "about": "The groom arrives in a procession with his family and friends.", "tradition": "South Asian" },
+      { "id": "dholki", "name": "Dholki", "about": "Family and friends sing to the beat of a drum before the wedding.", "tradition": "South Asian" },
+      { "id": "mayun", "name": "Mayun", "about": "Family put turmeric paste, called ubtan, on the bride and groom.", "tradition": "Pakistani" },
+      { "id": "mandap", "name": "Mandap", "about": "The canopy where the couple marry.", "tradition": "Hindu" },
+      { "id": "garba", "name": "Garba", "about": "A night of circle dancing, often before the wedding.", "tradition": "Indian, from Gujarat" },
+      { "id": "katb-kitab", "name": "Katb Kitab", "about": "The signing of the marriage contract.", "tradition": "Arab Muslim" },
+      { "id": "aroos", "name": "Aroos", "about": "The main wedding celebration, with dinner, music, and dancing.", "tradition": "Somali" },
+      { "id": "shaash-saar", "name": "Shaash Saar", "about": "Women place scarves on the bride’s head to mark her marriage.", "tradition": "Somali" },
+      { "id": "xeedho", "name": "Xeedho", "about": "A decorated basket of food, bound in knots for the groom’s side to untie.", "tradition": "Somali" },
+      { "id": "dirac", "name": "Dirac Night", "about": "A women’s party for the bride, named after the dirac, a long, flowing dress.", "tradition": "Somali" },
+      { "id": "buraanbur", "name": "Buraanbur", "about": "Women celebrate the bride with poetry, song, and dance.", "tradition": "Somali" },
+      { "id": "swayambar", "name": "Swayambar", "about": "The couple choose each other in front of their families and exchange garlands.", "tradition": "Nepali" },
+      { "id": "janti", "name": "Janti", "about": "The groom’s procession to the bride, with family, friends, and a band.", "tradition": "Nepali" }
+    ] },
+    { "id": "gatherings", "name": "Family & Holidays", "items": [
+      { "id": "proposal", "name": "Proposal", "about": "The moment you ask, in a place decorated for it." },
+      { "id": "bridal-shower", "name": "Bridal Shower", "about": "A party for the bride before the wedding." },
+      { "id": "baby-shower", "name": "Baby Shower", "about": "A party for the parents before the baby arrives." },
+      { "id": "aqiqah", "name": "Aqiqah", "about": "A gathering to give thanks for a new baby.", "tradition": "Muslim" },
+      { "id": "bismillah", "name": "Bismillah", "about": "A child’s first Quran lesson, celebrated with family.", "tradition": "South Asian Muslim" },
+      { "id": "khatam", "name": "Khatam", "about": "Celebrates a child reading the whole Quran for the first time.", "tradition": "Muslim" },
+      { "id": "sweet-16", "name": "Sweet 16", "about": "A 16th birthday party." },
+      { "id": "quinceanera", "name": "Quinceañera", "about": "A girl’s 15th birthday, marking her step toward adulthood.", "tradition": "Latin American" },
+      { "id": "graduation", "name": "Graduation", "about": "A party for finishing school or college." },
+      { "id": "eid", "name": "Eid", "about": "The holidays after Ramadan and at the time of the Hajj.", "tradition": "Muslim" },
+      { "id": "iftar", "name": "Iftar", "about": "The sunset meal that breaks the fast during Ramadan.", "tradition": "Muslim" },
+      { "id": "diwali", "name": "Diwali", "about": "The festival of lights.", "tradition": "Hindu, Sikh, and Jain" }
+    ] },
+    { "id": "work", "name": "Work", "items": [
+      { "id": "gala", "name": "Gala", "about": "A formal evening, often in support of a cause." },
+      { "id": "award-ceremony", "name": "Award Ceremony", "about": "An event that honors people for what they’ve done." },
+      { "id": "holiday-party", "name": "Holiday Party", "about": "A year-end party for your team." },
+      { "id": "conference", "name": "Conference", "about": "A day or more of talks and meetings." },
+      { "id": "product-launch", "name": "Product Launch", "about": "An event that introduces something new." },
+      { "id": "brand-event", "name": "Brand Event", "about": "An event where people meet your brand in person." },
+      { "id": "trade-show", "name": "Trade Show", "about": "A show where companies meet customers at their booths." },
+      { "id": "networking", "name": "Networking Event", "about": "A chance to meet people in your field." }
+    ] }
+  ]
+}

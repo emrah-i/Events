@@ -1,0 +1,574 @@
+{
+  "colorways": {
+    "ivory-and-blush": true,
+    "all-white": true,
+    "red-and-champagne": true,
+    "burgundy-and-rose": true,
+    "lavender-and-silver": true,
+    "powder-blue": true,
+    "forest-and-gold": true,
+    "navy-and-gold": true,
+    "sage-and-peach": true,
+    "black-and-white": true
+  },
+  "metals": {
+    "gold": true,
+    "silver": true,
+    "white": true
+  },
+  "rooms": {
+    "light": true,
+    "dark": true,
+    "garden": true
+  },
+  "flowers": {
+    "rose": true,
+    "garden-rose": true,
+    "peony": true,
+    "hydrangea": true,
+    "lisianthus": true,
+    "ranunculus": true,
+    "carnation": true,
+    "dahlia": true,
+    "lily": true,
+    "orchid": true
+  },
+  "flowerColors": {
+    "rose": {
+      "white": true,
+      "cream": true,
+      "blush": true,
+      "pink": true,
+      "fuchsia": true,
+      "peach": true,
+      "coral": true,
+      "yellow": true,
+      "red": true,
+      "burgundy": true,
+      "mauve": true,
+      "lavender": true,
+      "purple": true,
+      "blue": true
+    },
+    "garden-rose": {
+      "white": true,
+      "cream": true,
+      "blush": true,
+      "pink": true,
+      "peach": true,
+      "coral": true,
+      "yellow": true,
+      "burgundy": true,
+      "mauve": true
+    },
+    "peony": {
+      "white": true,
+      "blush": true,
+      "pink": true,
+      "fuchsia": true,
+      "coral": true,
+      "burgundy": true
+    },
+    "hydrangea": {
+      "white": true,
+      "blue": true,
+      "pink": true,
+      "lavender": true,
+      "purple": true
+    },
+    "lisianthus": {
+      "white": true,
+      "cream": true,
+      "blush": true,
+      "pink": true,
+      "peach": true,
+      "lavender": true,
+      "purple": true
+    },
+    "ranunculus": {
+      "white": true,
+      "cream": true,
+      "blush": true,
+      "pink": true,
+      "fuchsia": true,
+      "peach": true,
+      "coral": true,
+      "yellow": true,
+      "red": true,
+      "burgundy": true
+    },
+    "carnation": {
+      "white": true,
+      "cream": true,
+      "blush": true,
+      "pink": true,
+      "fuchsia": true,
+      "peach": true,
+      "red": true,
+      "burgundy": true,
+      "lavender": true,
+      "purple": true
+    },
+    "dahlia": {
+      "white": true,
+      "cream": true,
+      "blush": true,
+      "pink": true,
+      "peach": true,
+      "coral": true,
+      "yellow": true,
+      "red": true,
+      "burgundy": true,
+      "purple": true
+    },
+    "lily": {
+      "white": true,
+      "pink": true,
+      "fuchsia": true,
+      "yellow": true,
+      "burgundy": true
+    },
+    "orchid": {
+      "white": true,
+      "blush": true,
+      "fuchsia": true,
+      "lavender": true,
+      "purple": true,
+      "yellow": true
+    }
+  },
+  "flowerAmounts": {
+    "light": true,
+    "full": true,
+    "extra-full": true
+  },
+  "flowerTypes": {
+    "fresh": true,
+    "silk": true
+  },
+  "greenery": {
+    "eucalyptus": true,
+    "ruscus": true,
+    "olive": true,
+    "fern": true,
+    "babys-breath": true
+  },
+  "stageLooks": {
+    "garden-ring": true,
+    "red-and-gold": true,
+    "white-evening": true,
+    "blush-panels": true,
+    "lilac-swags": true,
+    "balloon-party": true,
+    "names-on-the-ring": true,
+    "flower-wall": true,
+    "henna-night": true,
+    "greenery-and-neon": true,
+    "sheer-and-starry": true,
+    "sweet-sixteen": true,
+    "first-birthday": true
+  },
+  "stageSizes": {
+    "small": true,
+    "medium": true,
+    "large": true,
+    "extra-large": true
+  },
+  "backdrops": {
+    "pleats": true,
+    "swags": true,
+    "curtains": true,
+    "flowers": true,
+    "greenery": true,
+    "shimmer": true
+  },
+  "arches": {
+    "ring": true,
+    "arch": true,
+    "square": true,
+    "panels": true,
+    "wavy": true,
+    "heart": true,
+    "hexagon": true,
+    "triple": true,
+    "fan": true,
+    "canopy": true,
+    "screen": true,
+    "moon": true,
+    "half": true,
+    "layered": true
+  },
+  "archFills": {
+    "cover": true,
+    "drape": true,
+    "scarf": true,
+    "tied": true,
+    "greenery": true
+  },
+  "archFlowers": {
+    "corners": true,
+    "top": true,
+    "full": true,
+    "side": true,
+    "base": true
+  },
+  "fabrics": {
+    "smooth": true,
+    "sheer": true,
+    "velvet": true
+  },
+  "fabricColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "shimmerColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "panelColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "signs": {
+    "vinyl": true,
+    "cutout": true,
+    "neon": true,
+    "acrylic": true
+  },
+  "letterStyles": {
+    "script": true,
+    "serif": true,
+    "modern": true
+  },
+  "letterSizes": {
+    "small": true,
+    "medium": true,
+    "large": true
+  },
+  "letterColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "neonColors": {
+    "warm": true,
+    "white": true,
+    "pink": true,
+    "red": true,
+    "amber": true,
+    "green": true,
+    "blue": true,
+    "purple": true
+  },
+  "writing": {
+    "marquee": true,
+    "welcome": true
+  },
+  "seats": {
+    "sofa": true,
+    "chairs": true,
+    "table": true,
+    "sweetheart": true,
+    "chaise": true,
+    "throne": true,
+    "peacock": true
+  },
+  "seatColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "extras": {
+    "candles": true,
+    "floor": true,
+    "pillars": true,
+    "bulbs": true,
+    "balloons": true,
+    "carpet": true,
+    "riser": true,
+    "fairy": true,
+    "uplights": true,
+    "chandelier": true,
+    "hanging": true,
+    "candelabra": true,
+    "lanterns": true,
+    "cake": true,
+    "petals": true,
+    "butterflies": true,
+    "towers": true,
+    "front": true,
+    "bows": true,
+    "poufs": true,
+    "aisle": true,
+    "trees": true
+  },
+  "uplightColors": {
+    "warm": true,
+    "white": true,
+    "pink": true,
+    "red": true,
+    "amber": true,
+    "green": true,
+    "blue": true,
+    "purple": true
+  },
+  "carpetColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "balloonColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "tableLooks": {
+    "garden-bowl": true,
+    "tall-and-white": true,
+    "red-and-gold": true,
+    "greenery-down-the-middle": true,
+    "candles-on-water": true,
+    "bud-vases": true,
+    "henna-night": true,
+    "lilac-and-glass": true,
+    "champagne-sparkle": true
+  },
+  "tableShapes": {
+    "round": true,
+    "long": true
+  },
+  "tablecloths": {
+    "smooth": true,
+    "velvet": true,
+    "sequin": true
+  },
+  "tableclothColors": {
+    "smooth": {
+      "white": true,
+      "ivory": true,
+      "champagne": true,
+      "blush": true,
+      "rose": true,
+      "red": true,
+      "burgundy": true,
+      "lavender": true,
+      "purple": true,
+      "blue": true,
+      "navy": true,
+      "sage": true,
+      "green": true,
+      "gold": true,
+      "black": true
+    },
+    "velvet": {
+      "white": true,
+      "ivory": true,
+      "champagne": true,
+      "blush": true,
+      "rose": true,
+      "red": true,
+      "burgundy": true,
+      "lavender": true,
+      "purple": true,
+      "blue": true,
+      "navy": true,
+      "sage": true,
+      "green": true,
+      "gold": true,
+      "black": true
+    },
+    "sequin": {
+      "white": true,
+      "ivory": true,
+      "champagne": true,
+      "blush": true,
+      "rose": true,
+      "red": true,
+      "burgundy": true,
+      "lavender": true,
+      "purple": true,
+      "blue": true,
+      "navy": true,
+      "sage": true,
+      "green": true,
+      "gold": true,
+      "black": true
+    }
+  },
+  "layers": {
+    "runner": true,
+    "overlay": true
+  },
+  "layerColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "chairs": {
+    "sash": true,
+    "cover": true
+  },
+  "sashColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "centerpieces": {
+    "low": true,
+    "tall": true,
+    "vase": true,
+    "garland": true,
+    "buds": true,
+    "floating": true,
+    "lantern": true,
+    "candelabra": true
+  },
+  "tableExtras": {
+    "votives": true,
+    "tapers": true,
+    "petals": true,
+    "number": true,
+    "menus": true,
+    "favors": true,
+    "lights": true
+  },
+  "napkins": {
+    "flat": true,
+    "ring": true,
+    "fan": true
+  },
+  "napkinColors": {
+    "white": true,
+    "ivory": true,
+    "champagne": true,
+    "blush": true,
+    "rose": true,
+    "red": true,
+    "burgundy": true,
+    "lavender": true,
+    "purple": true,
+    "blue": true,
+    "navy": true,
+    "sage": true,
+    "green": true,
+    "gold": true,
+    "black": true
+  },
+  "chargers": {
+    "gold": true,
+    "silver": true,
+    "white": true,
+    "clear": true
+  }
+}

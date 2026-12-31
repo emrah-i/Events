@@ -2,7 +2,7 @@ import { photo, type PhotoId } from '../shared/content';
 
 export function photoSources(id: PhotoId) {
   const { width } = photo(id);
-  return [480, 960].filter(size => size < width).map(size => `/images/${id}-${size}.webp ${size}w`)
+  return [480, 960, 1600, 2400].filter(size => size < width).map(size => `/images/${id}-${size}.webp ${size}w`)
     .concat(`/images/${id}.webp ${width}w`).join(', ');
 }
 
