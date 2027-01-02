@@ -9,11 +9,12 @@ import { Lit, StringLights } from './components/Lights';
 import { Logo } from './components/Logo';
 import { Looks } from './components/Looks';
 import { MobileBar } from './components/MobileBar';
+import { PictureCredits } from './components/PictureCredits';
 import { RequestForm } from './components/RequestForm';
 import { Reviews } from './components/Reviews';
 import { RoomPlan } from './components/RoomPlan';
 import { revealOnScroll, scrollLinks } from './lib/motion';
-import { roomParts, site, steps, telephone } from './shared/content';
+import { roomParts, site, steps } from './shared/content';
 
 function Room() {
   return <section id="room" class="room" aria-labelledby="room-title">
@@ -32,16 +33,24 @@ function Room() {
 
 /** The two pictures are the same render with the lights up and down, so "Dim the Lights" works here too. */
 function DesignYourOwn() {
-  return <section id="design" aria-labelledby="design-title">
+  return <section id="idea" aria-labelledby="idea-title">
     <div class="shell section design-own">
-      <div class="design-own-pictures" data-reveal>
-        <img src="/images/stage-design-800.webp" srcset="/images/stage-design-800.webp 800w, /images/stage-design.webp 1500w" sizes="(min-width: 900px) 55vw, 100vw" width="1500" height="1000" alt="Computer render of a stage with a round flower arch, a sofa, and candles" loading="lazy" decoding="async" />
-        <img class="evening" src="/images/stage-design-evening-800.webp" srcset="/images/stage-design-evening-800.webp 800w, /images/stage-design-evening.webp 1500w" sizes="(min-width: 900px) 55vw, 100vw" width="1500" height="1000" alt="" loading="lazy" decoding="async" />
+      <div data-reveal>
+        <div class="design-own-pictures">
+          <img src="/images/stage-design-800.webp" srcset="/images/stage-design-800.webp 800w, /images/stage-design.webp 1500w" sizes="(min-width: 900px) 55vw, 100vw" width="1500" height="1000" alt="Computer picture of a stage with a round flower arch, a sofa, and candles" loading="lazy" decoding="async" />
+          <img class="evening" src="/images/stage-design-evening-800.webp" srcset="/images/stage-design-evening-800.webp 800w, /images/stage-design-evening.webp 1500w" sizes="(min-width: 900px) 55vw, 100vw" width="1500" height="1000" alt="" loading="lazy" decoding="async" />
+        </div>
+        <p class="picture-note">This is a computer picture, not a photo of our work.</p>
+        <PictureCredits />
       </div>
       <div data-reveal>
+        <h2 id="idea-title">Have Your <Lit>Own Idea?</Lit></h2>
+        <p class="after-heading">Tell us the colors, the flowers, and the feeling you want. We’ll plan the stage around them, and dress your guest tables to match.</p>
+        <a class="button button-quiet" href="#request">Tell Us Your Idea</a>
+        {/* DESIGNER OFF:
         <h2 id="design-title">Picture Your <Lit>Own Stage</Lit></h2>
         <p class="after-heading">Choose the backdrop, arch, flowers, seats, and even the words on the sign, and watch a computer picture of your stage come together. Then dress your guest tables to match, and send it all to us with your date.</p>
-        <a class="button button-quiet" href="/design">Design Your Stage</a>
+        <a class="button button-quiet" href="/design">Design Your Stage</a> */}
       </div>
     </div>
   </section>;
@@ -52,9 +61,7 @@ function Questions() {
     <div class="shell section questions">
       <div data-reveal>
         <h2 id="questions-title">Before You <Lit>Book</Lit></h2>
-        <p class="after-heading">Something else on your mind? {telephone
-          ? <>Call or text <a class="inline-link" href={telephone}>{site.phone}</a>.</>
-          : <>Email <a class="inline-link" href={`mailto:${site.email}`}>{site.email}</a>.</>}</p>
+        <p class="after-heading">Something else on your mind? Email <a class="inline-link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </div>
       <Faq />
     </div>
@@ -85,7 +92,6 @@ function Footer() {
         <p>When you send a request, we use your name, contact details, and event details to reply and plan your setup. Cloudflare hosts this site and helps block spam, and Resend delivers the email to us. We don’t sell your details, use advertising cookies, or add you to a mailing list. To have your details deleted, email {site.email}.</p>
       </Fold>
       <ul role="list" class="footer-contact">
-        <Show when={telephone}><li><a class="text-link" href={telephone}>{site.phone}</a></li></Show>
         <li><a class="text-link" href={`mailto:${site.email}`}>{site.email}</a></li>
         <Show when={site.instagram}><li><a class="text-link" href={site.instagram} rel="noopener">Instagram</a></li></Show>
       </ul>
@@ -103,21 +109,23 @@ function NotFound() {
   </main>;
 }
 
-/** Shown until the stage designer loads. The designer replaces it in the browser. */
-function DesignPlaceholder() {
-  return <main id="main" class="not-found">
-    <a href="/" aria-label={`${site.businessName} home`}><Logo /></a>
-    <h1>Design Your Stage</h1>
-    <p id="designer-status">Setting up the room…</p>
-    <noscript><p>The designer needs JavaScript. You can also email us at {site.email}.</p></noscript>
-  </main>;
-}
-
-export const isDesigner = (path: string) => /^\/design(?:\/|\.html)?$/.test(path);
+// DESIGNER OFF: the page at /design.
+// /** Shown until the stage designer loads. The designer replaces it in the browser. */
+// function DesignPlaceholder() {
+//   return <main id="main" class="not-found">
+//     <a href="/" aria-label={`${site.businessName} home`}><Logo /></a>
+//     <h1>Design Your Stage</h1>
+//     <p id="designer-status">Setting up the room…</p>
+//     <noscript><p>The designer needs JavaScript. You can also email us at {site.email}.</p></noscript>
+//   </main>;
+// }
+//
+// export const isDesigner = (path: string) => /^\/design(?:\/|\.html)?$/.test(path);
 
 export default function App(props: { path: string }) {
   onMount(() => { for (const stop of [scrollLinks(), revealOnScroll()]) onCleanup(stop); });
-  return <Show when={props.path === '/' || props.path === '/index.html'} fallback={isDesigner(props.path) ? <DesignPlaceholder /> : <NotFound />}>
+  // DESIGNER OFF: the fallback was {isDesigner(props.path) ? <DesignPlaceholder /> : <NotFound />}.
+  return <Show when={props.path === '/' || props.path === '/index.html'} fallback={<NotFound />}>
     <a href="#main" class="skip-link">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1">

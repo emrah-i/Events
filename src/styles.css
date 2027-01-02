@@ -138,7 +138,6 @@
   .site-header { @apply bg-page; position: sticky; top: 0; z-index: 30; height: var(--header); box-shadow: 0 1px 0 var(--color-line); transition: background-color 400ms, box-shadow 400ms; }
   .site-header[data-top] { background-color: transparent; box-shadow: none; }
   .site-header .button { @apply min-h-11 flex-none px-5 whitespace-nowrap; }
-  .site-header .header-phone { @apply w-11 px-0; }
   .site-nav { display: flex; gap: clamp(11px, 5vw - 34px, 32px); margin-left: auto; }
 
   /* The photo fills the first screen, behind the header too. Every side fades into the page, so it has no edges on any screen. */
@@ -291,6 +290,12 @@
   .design-own .evening { position: absolute; inset: 0; height: 100%; opacity: 0; }
   [data-lights] .design-own .evening { opacity: 1; }
   .design-own .button { margin-top: 28px; }
+  .picture-note { margin-top: 12px; font-size: .95rem; }
+  .picture-credits { margin-top: 6px; font-size: .95rem; }
+  .picture-credits summary { @apply flex w-fit cursor-pointer items-center gap-2 font-semibold; min-height: 32px; }
+  .picture-credits p { max-width: 62ch; padding-top: 6px; }
+  .picture-credits ul { @apply flex flex-wrap gap-x-5 gap-y-1; padding-block: 8px 4px; }
+  .picture-credits li a { @apply underline underline-offset-4; }
 
   .questions { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px clamp(40px, 7vw, 112px); }
   .fold summary { list-style: none; }
@@ -368,7 +373,7 @@
   .footer-brand p { margin-top: 24px; max-width: 32ch; }
   .footer-grid li + li { margin-top: 8px; }
   .privacy summary { @apply flex w-fit cursor-pointer items-center gap-2 font-semibold; padding-block: 3px; }
-  .fold.privacy[data-expanded] summary svg, .fold.privacy:not([data-managed])[open] summary svg { rotate: 180deg; }
+  .fold:is(.privacy, .picture-credits)[data-expanded] summary svg, .fold:is(.privacy, .picture-credits):not([data-managed])[open] summary svg { rotate: 180deg; }
   .privacy p { padding-top: 10px; font-size: .95rem; max-width: 60ch; }
   .not-found { @apply bg-drape; animation: appear 600ms; display: grid; min-height: 100svh; place-content: center; justify-items: center; gap: 20px; padding: 24px; text-align: center; }
   .not-found .logo { height: 112px; }
@@ -405,7 +410,7 @@
     .occasion :is(.occasion-photo, .occasion-copy > *) { opacity: 1; translate: none; }
   }
   @media (max-width: 899px) {
-    .site-nav a:not(.nav-design) { display: none; }
+    .site-nav a:not(:first-child) { display: none; }
     /* The words come first, over the drapes, and the table follows. */
     .hero { display: block; min-height: 0; }
     .hero::after { height: 24%; }
@@ -445,8 +450,7 @@
     .mobile-bar .button-primary { flex: 1; }
     .lead { font-size: 1.075rem; }
     .site-header .header-request, .site-nav { display: none; }
-    .site-header .header-phone { @apply w-auto px-4; }
-    .hero-copy > div { padding-top: 20px; }
+      .hero-copy > div { padding-top: 20px; }
     .hero-copy .lead { margin: 48px 0 22px; }
     .hero-copy .button { @apply min-w-0 px-5; }
     .hero-actions .button-quiet { min-width: 11rem; }

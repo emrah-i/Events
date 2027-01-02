@@ -159,14 +159,30 @@ test('a see-through note explains each of them', async ({ page, isMobile }) => {
   await expect(note).toHaveCount(0);
 });
 
-test('outlined buttons fill in without an edge, and the header leads to the designer', async ({ page, isMobile }) => {
+test('outlined buttons fill in without an edge, and the header leads to the questions', async ({ page, isMobile }) => {
   await open(page);
-  const design = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Design Your Event' });
-  if (isMobile) return expect(design).toBeHidden();
-  await expect(design).toHaveAttribute('href', '/design');
+  const questions = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Questions' });
+  if (isMobile) return expect(questions).toBeHidden();
   const button = page.getByRole('button', { name: 'Dim the Lights' });
   await button.hover();
   await expect.poll(() => button.evaluate(item => { const { backgroundColor, boxShadow } = getComputedStyle(item); return boxShadow.startsWith(backgroundColor); })).toBe(true);
+  await questions.click();
+  await expect(page.locator('#questions')).toBeFocused();
+});
+
+test('people with their own idea are taken to the form', async ({ page }) => {
+  await open(page);
+  await page.getByRole('link', { name: 'Tell Us Your Idea' }).click();
+  await expectOnScreen(page.getByLabel('What’s the occasion?'));
+});
+
+test('designer links lead home, and no designer link or phone number shows', async ({ page }) => {
+  await page.goto('/design?d=1.box.1');
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await open(page);
+  await expect(page.locator('a[href*="/design"], a[href^="tel:"]')).toHaveCount(0);
+  // The pictures use scans that must be credited.
+  await expect(page.locator('.picture-credits li')).toHaveCount(4);
 });
 
 test('lights draw themselves when they reach the screen', async ({ page }) => {

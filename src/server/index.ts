@@ -97,6 +97,8 @@ async function verifyTurnstile(token: string, secret: string, hostname: string) 
 }
 
 app.all('/api/*', context => context.json({ message: 'Endpoint not found.' }, 404));
+// DESIGNER OFF: saved links and search results lead to the home page. Temporary (302), so browsers don’t remember it. Take these two lines out when the designer comes back.
+for (const path of ['/design/*', '/design.html']) app.get(path, context => context.redirect('/', 302));
 app.all('*', context => context.env.ASSETS.fetch(context.req.raw));
 app.onError((error, context) => {
   console.error(JSON.stringify({ event: 'request_failed', name: error.name }));

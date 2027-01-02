@@ -1,6 +1,6 @@
 # Events by Mira website
 
-SolidJS site on a Hono Cloudflare Worker: one main page, plus a 3D designer for stages and guest tables at `/design`. Setup, content and launch steps are in `README.md`. Its sibling, `../../Flowers by Salvi/Website`, shares the same structure, so carry a fix in shared code over to it: `src/server/index.ts`, `src/lib/submission.ts`, `src/lib/turnstile.ts`, `src/shared/validate.ts`, `src/components/fields.tsx`, `scripts/`.
+SolidJS site on a Hono Cloudflare Worker: one main page. A 3D designer for stages and guest tables is in the code but turned off. Setup, content and launch steps are in `README.md`. Its sibling, `../../Flowers by Salvi/Website`, shares the same structure, so carry a fix in shared code over to it: `src/server/index.ts`, `src/lib/submission.ts`, `src/lib/turnstile.ts`, `src/shared/validate.ts`, `src/components/fields.tsx`, `scripts/`.
 
 ## Rules
 
@@ -15,7 +15,9 @@ SolidJS site on a Hono Cloudflare Worker: one main page, plus a 3D designer for 
 - Events by Mira decorates tables but doesn’t provide them. Never write that it brings, supplies or rents tables, or that it provides music.
 - The numbers on `RoomPlan.tsx` match the order of `roomParts` in `src/shared/content.ts`. Change them together.
 - The hall plan shows one layout: the music table centered across from the couple’s table, matching doors on both sides of it, and an aisle that curves from the right door around the music and up the middle. The owner chose it over a version with several entrances.
-- The stage designer always says its picture is a computer render. Its scan credits must stay (CC BY 4.0). The home page must not download any of it, and its links stay quiet: "Design Your Event" in the header and one outlined button.
+- The designer is turned off at the owner’s request (January 2027), but its code stays. Everything that led to it is commented out and marked `DESIGNER OFF`, and the Worker sends `/design` to the home page. Don’t link to it, delete it or turn it back on without asking. The designer rules below still hold for its code.
+- The owner had the business phone number taken off the site. Don’t add one. Customers still choose how we reply, so the form keeps its text and WhatsApp options.
+- The stage designer always says its picture is a computer render. Its scan credits must stay (CC BY 4.0). The home page must not download any of it. It shows one of its pictures, with the credits under it (`PictureCredits`).
 - The watermark stays in front of the stage and on saved pictures. Words a customer types go to the owner only, never in the confirmation email or its link.
 - In the designer, the guest tables, chairs, plates and glasses are the hall’s. We only dress them, and the page says so.
 - Prices in `designer-prices.json` are guesses until the owner sets `confirmed`. Never show or quote them before that.

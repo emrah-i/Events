@@ -85,6 +85,14 @@ it('accepts preview requests on this computer without sending anything', async (
   expect((await post(staging, inquiry(), { host: 'https://staging.example' })).status).toBe(503);
 });
 
+it('sends designer links to the home page while the designer is off', async () => {
+  for (const path of ['/design', '/design/', '/design.html', '/design?d=1.box.1.rose_blush_20']) {
+    const response = await app.request(`https://events.example${path}`, {}, production);
+    expect(response.status).toBe(302);
+    expect(response.headers.get('Location')).toBe('/');
+  }
+});
+
 it('redirects www to the main address and serves the site', async () => {
   const redirect = await app.request('https://www.events.example/?a=1', {}, production);
   expect(redirect.status).toBe(308);

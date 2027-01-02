@@ -9,7 +9,6 @@ export const photo = (id: PhotoId) => photoList[id];
 
 type Review = { name: string; occasion?: string; text: string };
 export const site = { ...siteConfig, reviews: siteConfig.reviews as Review[] };
-export const telephone = site.phone && `tel:${site.phone.replace(/[^+\d]/g, '').replace(/^(\d{10})$/, '+1$1')}`;
 
 export type Celebration = { id: string; name: string; turkish: string; from: number; photo: PhotoId; line: string };
 export const celebrations = celebrationList as Celebration[];
@@ -67,9 +66,10 @@ export const pages = {
     title: `Wedding, Engagement, and Henna Night Decor in the DMV | ${site.businessName}`,
     description: `Stage, table, and hall decor for weddings, engagements, henna nights, and family events in ${site.area}. We set it all up and take it all down.`,
   },
-  '/design': {
-    title: `Design Your Stage and Guest Tables | ${site.businessName}`,
-    description: 'Choose the backdrop, arch, flowers, seats, and lettering for your stage, and dress your guest tables to match. See a computer picture and send it to us with your date.',
-  },
+  // DESIGNER OFF: its title and description.
+  // '/design': {
+  //   title: `Design Your Stage and Guest Tables | ${site.businessName}`,
+  //   description: 'Choose the backdrop, arch, flowers, seats, and lettering for your stage, and dress your guest tables to match. See a computer picture and send it to us with your date.',
+  // },
   '/404': { title: `Page Not Found | ${site.businessName}`, description: 'This page doesn’t exist.' },
 };

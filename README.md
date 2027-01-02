@@ -1,8 +1,8 @@
 # Events by Mira
 
-A wedding and event decor site: celebrations with starting prices, what the crew decorates, looks to start from, a date request form, and a 3D designer for stages and guest tables at `/design`. Built with SolidJS, Vite and Tailwind CSS 4, and prerendered to HTML. A Hono Worker on Cloudflare serves it and sends each request by email through Resend.
+A wedding and event decor site: celebrations with starting prices, what the crew decorates, looks to start from, and a date request form. A 3D designer for stages and guest tables is in the code but turned off. Built with SolidJS, Vite and Tailwind CSS 4, and prerendered to HTML. A Hono Worker on Cloudflare serves it and sends each request by email through Resend.
 
-Live address: https://eventsbymira.com (not published yet). The email, prices and photos are still placeholders.
+Live address: https://eventsbymira.com A push to `main` builds and publishes it through Cloudflare, without the checks in `npm run deploy`, so run the tests first. The email, prices and photos are still marked as placeholders.
 
 ## Preview it
 
@@ -31,7 +31,7 @@ This runs the type check, the unit and server tests, and browser tests on deskto
 
 | To change | Edit |
 | --- | --- |
-| Name, phone, email, area, reply time, reviews | `src/content/site.json` |
+| Name, email, area, reply time, reviews | `src/content/site.json` |
 | Celebrations and prices | `src/content/celebrations.json` |
 | The longer list under “More Celebrations” | `src/content/more-celebrations.json`: remove a line to stop offering it, here and on the form |
 | Gallery looks | `src/content/looks.json` |
@@ -59,6 +59,8 @@ The "Dim the Lights" button dims the whole page and swaps two photos of the same
 
 ## Stage designer
 
+**It is turned off for now** (January 2027). All of its code is still here, and its unit tests still run. Only the places where the site leads to it are commented out, each marked `DESIGNER OFF`, and `/design` sends people to the home page. To bring it back, search the project for `DESIGNER OFF` and undo each one: put the commented line back, and remove what replaced it. The rest of this section describes it when it is on.
+
 At `/design`, a customer picks a size, a backdrop, an arch and what fills it, flowers, seats, extras and their own wording (printed, raised, neon or acrylic, plus light-up letters and a welcome sign), and sees a live 3D render of the stage. "Dim the Lights" shows it by candlelight. The design travels in the address (`/design?d=…`), and goes out with the date request: both emails list the choices and link to the stage. Only yours includes the words the customer typed.
 
 "Guest Tables" on the same page does the same for a round or long table: cloth, runner or overlay, centerpiece, candles, chargers, napkins, and the hall’s chairs. It starts in the stage’s own flowers and colors, and has its own part of the address (`t=…`). A request can carry the stage, the tables, or both. The tables, chairs, plates and glasses in the picture stand for the hall’s own.
@@ -69,17 +71,17 @@ The logo and address of the site are written across every stage and saved pictur
 - **The 3D scene:** `src/designer/scene`. `stage.ts` puts a stage together and `table.ts` a guest table, `tableware.ts` models what stands on it, `kit.ts` holds the rooms and candles both use, `furniture.ts` and `cloth.ts` model it, `flora.ts` places the flowers, `signs.ts` finds room for the words, `print.ts` draws them, and `engine.ts` draws it.
 - **Rough estimate:** every price in `src/content/designer-prices.json` is a made-up starting point, so customers don't see an estimate. Put in your own prices, then set `confirmed` to `true` to show it.
 - **Menu and home page pictures:** `node scripts/designer/pictures.mjs` photographs them with the designer itself. Run it after changing looks, backdrops, arches, signs, seats, extras or anything for tables.
-- **Flower models:** made from SE Floral's by `node scripts/designer/flowers.mjs <SE Floral Website folder>`. Eight come from CC BY 4.0 scans. Their credits, under "About the pictures" on the page, must stay.
+- **Flower models:** made from SE Floral's by `node scripts/designer/flowers.mjs <SE Floral Website folder>`. Eight come from CC BY 4.0 scans. Their credits, under "About the pictures" on the page, must stay. The home page shows one picture made with four of them, credited under it (`src/content/picture-credits.json`).
 
 ## Launch checklist
 
 `npm run deploy` refuses to publish until every item below is done, and prints what is missing.
 
 1. **Logo.** Done: `logoPlaceholder` is `false` in `src/content/site.json`.
-2. **Contact details.** `hello@eventsbymira.com` is a guess. Set `email` and `phone` in `site.json`, then `emailPlaceholder` and `phonePlaceholder` to `false`. Leave `phone` empty to hide every call link.
+2. **Contact details.** `hello@eventsbymira.com` is a guess. Set `email` in `site.json`, then `emailPlaceholder` to `false`. The site shows no phone number.
 3. **Prices.** Check every "from" price in `src/content/celebrations.json`, then set `pricesConfirmed` to `true`.
 4. **Promises.** Read the FAQ, steps and included services in `src/shared/content.ts`, the reply time in `site.json`, and the privacy note in `src/App.tsx`. Then set `policiesConfirmed` to `true`.
-5. **Stage designer.** Read through `designer.md` and turn off anything you can't make in `src/content/availability.json`. Then set `designerConfirmed` to `true`.
+5. **Stage designer.** Only when the designer is on: read through `designer.md` and turn off anything you can't make in `src/content/availability.json`. Then set `designerConfirmed` to `true`.
 6. **Photos.** Swap in your own (below), or set `placeholder` to `false` for any stock photo you decide to keep.
 7. **Domain.** `eventsbymira.com` and `www.eventsbymira.com` are already set in `site.json` and `wrangler.json`. Add the domain to the same Cloudflare account before the first deploy.
 8. **Spam check.** Create a Cloudflare Turnstile widget. Put its public key in `turnstileSiteKey` and its secret in the Worker: `npx wrangler secret put TURNSTILE_SECRET_KEY --env production`.

@@ -1,7 +1,7 @@
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-common-types';
 import {
-  faArrowRight, faCheck, faChevronDown, faChevronLeft, faChevronRight, faCommentDots, faEnvelope, faLightbulb, faPhone, faPlus, faXmark,
+  faArrowRight, faCheck, faChevronDown, faChevronLeft, faChevronRight, faCommentDots, faEnvelope, faLightbulb, faPlus, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 
 // Import icons by name only. Everything not listed here is dropped from the build.
@@ -13,7 +13,6 @@ const icons = {
   email: faEnvelope,
   light: faLightbulb,
   next: faChevronRight,
-  phone: faPhone,
   plus: faPlus,
   previous: faChevronLeft,
   text: faCommentDots,
